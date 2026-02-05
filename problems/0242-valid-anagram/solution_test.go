@@ -1,6 +1,10 @@
 package p0242
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/n9d3/leetcode/internal/testutil"
+)
 
 func TestIsAnagram(t *testing.T) {
 	tests := []struct {
@@ -33,9 +37,7 @@ func TestIsAnagram(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := isAnagram(tt.s, tt.t)
-			if got != tt.want {
-				t.Errorf("%s: expected %v, got %v", tt.name, tt.want, got)
-			}
+			testutil.AssertEqual(t, tt.want, got)
 		})
 	}
 }

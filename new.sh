@@ -35,14 +35,16 @@ mkdir -p "$DIR/variants"
 cat > "$DIR/README.md" <<EOF
 # LeetCode ${ID_RAW} - ${SLUG}
 
-## Idea
+Difficulty: Unknown
+
+## 解題思路
 -
 
-## Complexity
-- Time: O(n)
-- Space: O(1) / O(n)
+## 複雜度
+- Time: O(?)
+- Space: O(?)
 
-## Edge cases
+## 邊界案例
 -
 EOF
 

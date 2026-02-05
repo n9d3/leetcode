@@ -1,6 +1,10 @@
 package p0217
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/n9d3/leetcode/internal/testutil"
+)
 
 func TestContainsDuplicate(t *testing.T) {
 	tests := []struct {
@@ -56,9 +60,7 @@ func TestContainsDuplicate(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := containsDuplicate(tt.nums)
-			if got != tt.want {
-				t.Errorf("%s: expected %v, got %v", tt.name, tt.want, got)
-			}
+			testutil.AssertEqual(t, tt.want, got)
 		})
 	}
 }
