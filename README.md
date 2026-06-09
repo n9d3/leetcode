@@ -29,18 +29,15 @@ leetcode/
       main.go
 
   internal/
-    ds/                      # 共用資料結構（list / tree / heap / UF...）
-    algo/                    # 共用演算法工具（binary search / prefix sum...）
-    testutil/                # 測試工具（assert、轉換工具、隨機測資）
+    testutil/                # 測試工具（assert、list / tree 轉換）
 
   problems/
-    0003-longest-substring-without-repeating-characters/
-      README.md              # 題目重點、解題思路、複雜度、坑
+    0001-two-sum/
+      README.md              # 解題思路、複雜度、邊界條件
       solution.go            # 主解法
       solution_test.go       # Table-driven tests
-      notes.md               # 個人補充 / 變形題（可選）
 
-    0238-product-of-array-except-self/
+    0003-longest-substring-without-repeating-characters/
       ...
 ```
 
@@ -88,7 +85,6 @@ problems/
     README.md
     solution.go
     solution_test.go
-    notes.md
 ```
 
 ---
@@ -107,7 +103,7 @@ go test ./problems/0238-product-of-array-except-self -v
 go test ./...
 ```
 
-或使用驗證入口（適合 CI）：
+或使用驗證入口（並行執行、顯示 ✅/❌ 彙總，適合 CI）：
 
 ```bash
 go run ./cmd/verify
@@ -115,33 +111,62 @@ go run ./cmd/verify
 
 ---
 
+## 📂 目錄結構
+
+```
+leetcode/
+  new.sh               # 建立新題目的腳本
+  go.mod
+
+  cmd/
+    verify/            # 並行驗證所有題目，輸出 ✅/❌ 彙總
+      main.go
+
+  internal/
+    testutil/          # 測試工具：AssertEqual、AssertTrue、list/tree 轉換
+
+  problems/
+    0001-two-sum/
+      solution.go      # 解法
+      solution_test.go # Table-driven tests（testutil.AssertEqual + t.Run）
+      README.md        # 解題思路、複雜度、邊界條件
+    ...
+```
+
+---
+
+## ✍️ 撰寫測試的規範
+
+每個測試檔一律使用以下結構：
+
+```go
+func TestXxx(t *testing.T) {
+    tests := []struct {
+        name string
+        // input fields...
+        want ...
+    }{
+        {"case name", ...input..., expectedOutput},
+    }
+
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            testutil.AssertEqual(t, got, tt.want)
+        })
+    }
+}
+```
+
+---
+
 ## 🧩 internal 模組說明
-
-### `internal/ds`
-
-共用資料結構實作，例如：
-
-* Linked List
-* Binary Tree
-* Heap
-* Union-Find
-
-### `internal/algo`
-
-可重用的演算法工具，例如：
-
-* Binary Search
-* Prefix Sum
-* Sliding Window
-* Two Pointers
 
 ### `internal/testutil`
 
 測試輔助工具，例如：
 
-* `assert.Equal / DeepEqual`
-* array ↔ list / tree 轉換
-* 隨機測資產生器
+* `AssertEqual / AssertTrue / AssertFalse`
+* array ↔ linked list / binary tree 轉換
 
 ---
 

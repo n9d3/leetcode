@@ -1,6 +1,10 @@
 package p0225
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/n9d3/leetcode/internal/testutil"
+)
 
 func TestMyStack(t *testing.T) {
 	type operation struct {
@@ -14,7 +18,7 @@ func TestMyStack(t *testing.T) {
 		operations []operation
 	}{
 		{
-			name: "Basic push/pop/top",
+			name: "basic push/pop/top",
 			operations: []operation{
 				{"push", 1, nil},
 				{"push", 2, nil},
@@ -24,7 +28,7 @@ func TestMyStack(t *testing.T) {
 			},
 		},
 		{
-			name: "Push one element and pop",
+			name: "push one element and pop",
 			operations: []operation{
 				{"push", 10, nil},
 				{"top", 0, 10},
@@ -33,7 +37,7 @@ func TestMyStack(t *testing.T) {
 			},
 		},
 		{
-			name: "Multiple push and pop to empty",
+			name: "multiple push and pop to empty",
 			operations: []operation{
 				{"push", 3, nil},
 				{"push", 4, nil},
@@ -45,7 +49,7 @@ func TestMyStack(t *testing.T) {
 			},
 		},
 		{
-			name: "Interleaved push and pop",
+			name: "interleaved push and pop",
 			operations: []operation{
 				{"push", 7, nil},
 				{"push", 8, nil},
@@ -58,27 +62,17 @@ func TestMyStack(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			stack := Constructor() // your stack constructor function
-
+			stack := Constructor()
 			for _, op := range tt.operations {
 				switch op.op {
 				case "push":
 					stack.Push(op.value)
 				case "pop":
-					got := stack.Pop()
-					if got != op.want {
-						t.Errorf("Pop() = %v, want %v", got, op.want)
-					}
+					testutil.AssertEqual(t, stack.Pop(), op.want.(int))
 				case "top":
-					got := stack.Top()
-					if got != op.want {
-						t.Errorf("Top() = %v, want %v", got, op.want)
-					}
+					testutil.AssertEqual(t, stack.Top(), op.want.(int))
 				case "empty":
-					got := stack.Empty()
-					if got != op.want {
-						t.Errorf("Empty() = %v, want %v", got, op.want)
-					}
+					testutil.AssertEqual(t, stack.Empty(), op.want.(bool))
 				}
 			}
 		})

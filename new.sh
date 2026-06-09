@@ -29,7 +29,7 @@ if [[ -d "$DIR" ]]; then
   exit 1
 fi
 
-mkdir -p "$DIR/variants"
+mkdir -p "$DIR"
 
 # README.md
 cat > "$DIR/README.md" <<EOF
@@ -45,13 +45,6 @@ Difficulty: Unknown
 - Space: O(?)
 
 ## 邊界案例
--
-EOF
-
-# variants/README.md
-cat > "$DIR/variants/README.md" <<EOF
-# Variants / Follow-ups
-
 -
 EOF
 

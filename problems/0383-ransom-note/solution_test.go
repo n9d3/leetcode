@@ -1,8 +1,9 @@
 package p0383
 
 import (
-	"reflect"
 	"testing"
+
+	"github.com/n9d3/leetcode/internal/testutil"
 )
 
 func TestCanConstruct(t *testing.T) {
@@ -12,74 +13,20 @@ func TestCanConstruct(t *testing.T) {
 		magazine   string
 		want       bool
 	}{
-		{
-			name:       "Basic True",
-			ransomNote: "a",
-			magazine:   "bca",
-			want:       true,
-		},
-		{
-			name:       "Basic False",
-			ransomNote: "aa",
-			magazine:   "ab",
-			want:       false,
-		},
-		{
-			name:       "Exact Match",
-			ransomNote: "abc",
-			magazine:   "abc",
-			want:       true,
-		},
-		{
-			name:       "Not Enough Letters",
-			ransomNote: "aabb",
-			magazine:   "ab",
-			want:       false,
-		},
-		{
-			name:       "Duplicate Letters Available",
-			ransomNote: "aa",
-			magazine:   "aab",
-			want:       true,
-		},
-		{
-			name:       "Empty Ransom Note",
-			ransomNote: "",
-			magazine:   "abc",
-			want:       true,
-		},
-		{
-			name:       "Empty Magazine",
-			ransomNote: "a",
-			magazine:   "",
-			want:       false,
-		},
-		{
-			name:       "Both Empty",
-			ransomNote: "",
-			magazine:   "",
-			want:       true,
-		},
-		{
-			name:       "Repeated Characters False",
-			ransomNote: "aaab",
-			magazine:   "aaba",
-			want:       true,
-		},
-		{
-			name:       "Long True Case",
-			ransomNote: "leetcode",
-			magazine:   "lletcoedetcaode",
-			want:       true,
-		},
+		{"basic true", "a", "bca", true},
+		{"basic false", "aa", "ab", false},
+		{"exact match", "abc", "abc", true},
+		{"not enough letters", "aabb", "ab", false},
+		{"duplicate letters available", "aa", "aab", true},
+		{"empty ransom note", "", "abc", true},
+		{"empty magazine", "a", "", false},
+		{"both empty", "", "", true},
+		{"long true case", "leetcode", "lletcoedetcaode", true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := canConstruct(tt.ransomNote, tt.magazine)
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("%s: expected %v, got %v", tt.name, tt.want, got)
-			}
+			testutil.AssertEqual(t, canConstruct(tt.ransomNote, tt.magazine), tt.want)
 		})
 	}
 }

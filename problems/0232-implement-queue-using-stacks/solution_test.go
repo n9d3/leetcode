@@ -1,8 +1,9 @@
 package p0232
 
 import (
-	"reflect"
 	"testing"
+
+	"github.com/n9d3/leetcode/internal/testutil"
 )
 
 func TestMyQueue(t *testing.T) {
@@ -10,38 +11,38 @@ func TestMyQueue(t *testing.T) {
 		name   string
 		ops    []string
 		params [][]int
-		want   []interface{}
+		want   []any
 	}{
 		{
-			name:   "Basic Push and Pop",
+			name:   "basic push and pop",
 			ops:    []string{"MyQueue", "push", "push", "peek", "pop", "empty"},
 			params: [][]int{{}, {1}, {2}, {}, {}, {}},
-			want:   []interface{}{nil, nil, nil, 1, 1, false},
+			want:   []any{nil, nil, nil, 1, 1, false},
 		},
 		{
-			name:   "Single Element",
+			name:   "single element",
 			ops:    []string{"MyQueue", "push", "peek", "pop", "empty"},
 			params: [][]int{{}, {5}, {}, {}, {}},
-			want:   []interface{}{nil, nil, 5, 5, true},
+			want:   []any{nil, nil, 5, 5, true},
 		},
 		{
-			name:   "Multiple Push and Pop",
+			name:   "multiple push and pop",
 			ops:    []string{"MyQueue", "push", "push", "push", "pop", "pop", "peek"},
 			params: [][]int{{}, {10}, {20}, {30}, {}, {}, {}},
-			want:   []interface{}{nil, nil, nil, nil, 10, 20, 30},
+			want:   []any{nil, nil, nil, nil, 10, 20, 30},
 		},
 		{
-			name:   "Empty Check Multiple Times",
+			name:   "empty check",
 			ops:    []string{"MyQueue", "empty", "push", "empty", "pop", "empty"},
 			params: [][]int{{}, {}, {7}, {}, {}, {}},
-			want:   []interface{}{nil, true, nil, false, 7, true},
+			want:   []any{nil, true, nil, false, 7, true},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var obj MyQueue
-			var got []interface{}
+			var got []any
 			for i, op := range tt.ops {
 				switch op {
 				case "MyQueue":
@@ -58,10 +59,7 @@ func TestMyQueue(t *testing.T) {
 					got = append(got, obj.Empty())
 				}
 			}
-
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("%s failed: expected %v, got %v", tt.name, tt.want, got)
-			}
+			testutil.AssertEqual(t, got, tt.want)
 		})
 	}
 }

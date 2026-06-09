@@ -1,6 +1,10 @@
 package p0155
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/n9d3/leetcode/internal/testutil"
+)
 
 func TestMinStack(t *testing.T) {
 	tests := []struct {
@@ -10,36 +14,35 @@ func TestMinStack(t *testing.T) {
 		want   []int
 	}{
 		{
-			name:   "Basic Push and GetMin",
+			name:   "basic push and getMin",
 			ops:    []string{"push", "push", "getMin"},
 			values: []int{5, 2, 0},
-			want:   []int{2}, // getMin = 2
+			want:   []int{2},
 		},
 		{
-			name:   "Push Pop and Top",
+			name:   "push pop and top",
 			ops:    []string{"push", "push", "pop", "top"},
 			values: []int{3, 1, 0, 0},
-			want:   []int{3}, // top = 3
+			want:   []int{3},
 		},
 		{
-			name:   "Push Multiple and GetMin After Pop",
+			name:   "getMin after pop stays same",
 			ops:    []string{"push", "push", "push", "getMin", "pop", "getMin"},
 			values: []int{2, 0, 3, 0, 0, 0},
-			want:   []int{0, 0}, // getMin sequence: 0 -> 0
+			want:   []int{0, 0},
 		},
 		{
-			name:   "GetMin Changes After Pop",
+			name:   "getMin changes after pop",
 			ops:    []string{"push", "push", "push", "getMin", "pop", "getMin"},
 			values: []int{2, 0, -1, 0, 0, 0},
-			want:   []int{-1, 0}, // getMin sequence: -1 -> 0
+			want:   []int{-1, 0},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			stack := Constructor()
-			got := []int{}
-			idx := 0
+			var got []int
 			for i, op := range tt.ops {
 				switch op {
 				case "push":
@@ -51,19 +54,8 @@ func TestMinStack(t *testing.T) {
 				case "getMin":
 					got = append(got, stack.GetMin())
 				}
-				idx++
 			}
-
-			if len(got) != len(tt.want) {
-				t.Errorf("%s: expected %v, got %v", tt.name, tt.want, got)
-			} else {
-				for i := range got {
-					if got[i] != tt.want[i] {
-						t.Errorf("%s: expected %v, got %v", tt.name, tt.want, got)
-						break
-					}
-				}
-			}
+			testutil.AssertEqual(t, got, tt.want)
 		})
 	}
 }
