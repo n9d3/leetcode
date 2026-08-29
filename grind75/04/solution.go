@@ -65,7 +65,7 @@ func main() {
 	}
 
 	for i, tc := range testCases {
-		got := maxProfit(tc.prices)
+		got := maxProfitReview(tc.prices)
 
 		status := "PASS"
 		if got != tc.expected {
