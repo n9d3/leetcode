@@ -14,7 +14,6 @@ func reverseList(head *ListNode) *ListNode {
 	// TODO: 你自己實作
 
 	var ans *ListNode
-	ans = nil
 	for head != nil {
 		nextNode := head.Next
 		head.Next = ans

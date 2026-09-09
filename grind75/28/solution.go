@@ -9,10 +9,6 @@ import (
 
 func kClosest(points [][]int, k int) [][]int {
 	// TODO: 你自己實作
-	type pointDist struct {
-		point []int
-		dist  int
-	}
 
 	pd := make([]pointDist, len(points))
 	for i, p := range points {

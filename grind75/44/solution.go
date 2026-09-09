@@ -7,33 +7,33 @@ import (
 )
 
 func permute(nums []int) [][]int {
-	// TODO: 你自己實作
-	used := make([]bool, len(nums))
-
-	var result [][]int
+	used := make(map[int]bool, len(nums))
 	var path []int
+	var result [][]int
+
 	var backtracking func()
 	backtracking = func() {
 		if len(path) == len(nums) {
-			combo := append([]int{}, path...) // 找到解時複製一份存進 result
+			combo := append([]int{}, path...)
 			result = append(result, combo)
 			return
 		}
 		for i := 0; i < len(nums); i++ {
-			if used[i] {
+			if used[nums[i]] {
 				continue
 			}
-			used[i] = true
+			used[nums[i]] = true
 			path = append(path, nums[i])
 
 			backtracking()
 
-			used[i] = false
+			used[nums[i]] = false
 			path = path[:len(path)-1]
 		}
 	}
 
 	backtracking()
+
 	return result
 }
 
