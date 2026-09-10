@@ -10,15 +10,15 @@ func accountsMerge(accounts [][]string) [][]string {
 	parent := make(map[string]string)
 	name := make(map[string]string)
 
-	var find func(string) string
-	find = func(s string) string {
-		if parent[s] != s {
-			parent[s] = find(parent[s])
+	var find func(x string) string
+	find = func(x string) string {
+		if parent[x] != x {
+			parent[x] = find(parent[x])
 		}
-		return parent[s]
+		return parent[x]
 	}
 
-	var union func(string, string)
+	var union func(x, y string)
 	union = func(x, y string) {
 		rootX := find(x)
 		rootY := find(y)
@@ -28,16 +28,17 @@ func accountsMerge(accounts [][]string) [][]string {
 	}
 
 	for _, account := range accounts {
-		mails := account[1:]
-		for i, mail := range mails {
-			if _, exist := parent[mail]; !exist {
-				parent[mail] = mail
-			}
+		list := account[1:]
+		for i := 0; i < len(list); i++ {
+			mail := list[i]
 			if _, exist := name[mail]; !exist {
 				name[mail] = account[0]
 			}
+			if _, exist := parent[mail]; !exist {
+				parent[mail] = mail
+			}
 			if i > 0 {
-				union(mails[i-1], mails[i])
+				union(list[i-1], list[i])
 			}
 		}
 	}

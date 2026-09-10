@@ -9,20 +9,13 @@ type TreeNode struct {
 }
 
 func kthSmallest(root *TreeNode, k int) int {
-
 	var result []int
 	var dfs func(node *TreeNode)
 	dfs = func(node *TreeNode) {
-		if len(result) == k {
-			return
-		}
 		if node == nil {
 			return
 		}
 		dfs(node.Left)
-		if len(result) == k {
-			return
-		}
 		result = append(result, node.Val)
 		if len(result) == k {
 			return

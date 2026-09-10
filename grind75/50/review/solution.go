@@ -3,17 +3,18 @@ package main
 import "fmt"
 
 func wordBreak(s string, wordDict []string) bool {
-	dic := make(map[string]struct{}, len(wordDict))
+	dict := make(map[string]struct{}, len(wordDict))
 	for _, word := range wordDict {
-		dic[word] = struct{}{}
+		dict[word] = struct{}{}
 	}
 	dp := make([]bool, len(s)+1)
 	dp[0] = true
 	for i := 1; i <= len(s); i++ {
 		for j := 0; j < i; j++ {
 			if dp[j] {
-				if _, exist := dic[s[j:i]]; exist {
+				if _, exist := dict[s[j:i]]; exist {
 					dp[i] = true
+					break
 				}
 			}
 		}

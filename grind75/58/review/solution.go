@@ -9,26 +9,23 @@ type TreeNode struct {
 }
 
 func buildTree(preorder []int, inorder []int) *TreeNode {
-	inMap := make(map[int]int)
-	for index, val := range inorder {
-		inMap[val] = index
+	inMap := make(map[int]int, len(inorder))
+	for i := 0; i < len(inorder); i++ {
+		inMap[inorder[i]] = i
 	}
 
-	var build func(int, int, int, int) *TreeNode
+	var build func(preStart, preEnd, inStart, inEnd int) *TreeNode
 	build = func(preStart, preEnd, inStart, inEnd int) *TreeNode {
 		if preStart > preEnd {
 			return nil
 		}
+		node := &TreeNode{}
+		root := preorder[preStart]
+		node.Val = root
 
-		rootVal := preorder[preStart]
-		node := &TreeNode{
-			Val: rootVal,
-		}
-
-		leftSize := inMap[rootVal] - inStart
-
-		node.Left = build(preStart+1, preStart+leftSize, inStart, inMap[rootVal]-1)
-		node.Right = build(preStart+leftSize+1, preEnd, inMap[rootVal]+1, inEnd)
+		leftSize := inMap[root] - inStart
+		node.Left = build(preStart+1, preStart+leftSize, inStart, inStart+leftSize-1)
+		node.Right = build(preStart+leftSize+1, preEnd, inStart+leftSize+1, inEnd)
 
 		return node
 	}

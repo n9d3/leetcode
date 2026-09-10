@@ -5,10 +5,44 @@ import (
 	"fmt"
 )
 
+//func leastInterval(tasks []byte, n int) int {
+//	freq := make(map[byte]int)
+//	for _, t := range tasks {
+//		freq[t]++
+//	}
+//
+//	h := &maxHeap{}
+//	for _, cnt := range freq {
+//		heap.Push(h, cnt)
+//	}
+//
+//	time := 0
+//	for h.Len() > 0 {
+//		temp := []int{}
+//		for i := 0; i <= n; i++ { // 一個「冷卻週期」是 n+1 個時間單位
+//			if h.Len() > 0 {
+//				cnt := heap.Pop(h).(int)
+//				if cnt-1 > 0 {
+//					temp = append(temp, cnt-1)
+//				}
+//			}
+//			time++
+//			if h.Len() == 0 && len(temp) == 0 {
+//				break // 所有工作都做完了，不需要補滿這個週期的閒置時間
+//			}
+//		}
+//		for _, cnt := range temp {
+//			heap.Push(h, cnt)
+//		}
+//	}
+//
+//	return time
+//}
+
 func leastInterval(tasks []byte, n int) int {
 	freq := make(map[byte]int)
-	for _, t := range tasks {
-		freq[t]++
+	for _, task := range tasks {
+		freq[task]++
 	}
 
 	h := &maxHeap{}
@@ -30,9 +64,9 @@ func leastInterval(tasks []byte, n int) int {
 			if h.Len() == 0 && len(temp) == 0 {
 				break // 所有工作都做完了，不需要補滿這個週期的閒置時間
 			}
-		}
-		for _, cnt := range temp {
-			heap.Push(h, cnt)
+			for _, cnt := range temp {
+				heap.Push(h, cnt)
+			}
 		}
 	}
 

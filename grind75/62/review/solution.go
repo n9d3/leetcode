@@ -36,31 +36,24 @@ func findAnagrams(s string, p string) []int {
 	if len(s) < len(p) {
 		return []int{}
 	}
-	var need [26]int
+	need, window := make(map[byte]int, len(p)), make(map[byte]int, len(p))
 	for i := 0; i < len(p); i++ {
-		need[p[i]-'a']++
+		need[p[i]]++
 	}
 
-	required := 0
-	for _, cnt := range need {
-		if cnt > 0 {
-			required++
-		}
-	}
-
-	var window [26]int
-	matched := 0
-	result := []int{}
+	required, matched := 0, 0
+	required = len(need)
+	var result []int
 
 	for i := 0; i < len(s); i++ {
-		c := s[i] - 'a'
+		c := s[i]
 		window[c]++
 		if window[c] == need[c] {
 			matched++
 		}
 
 		if i >= len(p) {
-			left := s[i-len(p)] - 'a'
+			left := s[i-len(p)]
 			if window[left] == need[left] {
 				matched--
 			}
@@ -72,6 +65,9 @@ func findAnagrams(s string, p string) []int {
 		}
 	}
 
+	if len(result) == 0 {
+		return []int{}
+	}
 	return result
 }
 
