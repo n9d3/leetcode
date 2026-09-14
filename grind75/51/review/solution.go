@@ -11,7 +11,6 @@ func canPartition(nums []int) bool {
 		return false
 	}
 	target := sum / 2
-
 	dp := make([]bool, target+1)
 	dp[0] = true
 

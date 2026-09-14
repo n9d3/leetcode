@@ -6,31 +6,28 @@ import (
 	"sort"
 )
 
-func combinationSumReview(candidates []int, target int) [][]int {
-
+func combinationSum(candidates []int, target int) [][]int {
+	// TODO: 你自己實作
 	sort.Slice(candidates, func(i, j int) bool {
 		return candidates[i] < candidates[j]
 	})
 
 	var result [][]int
 	var path []int
-
-	var backtracking func(lastIndex, remain int)
-	backtracking = func(lastIndex, remain int) {
+	var backtracking func(idx, remain int)
+	backtracking = func(idx, remain int) {
 		if remain == 0 {
-			combo := append([]int{}, path...) // 找到解時複製一份存進 result
+			combo := append([]int{}, path...)
 			result = append(result, combo)
 			return
 		}
-
-		for i := lastIndex; i < len(candidates); i++ {
-			if candidates[i] <= remain {
-				path = append(path, candidates[i])
-				backtracking(i, remain-candidates[i])
-				path = path[:len(path)-1]
-			} else {
+		for i := idx; i < len(candidates); i++ {
+			if candidates[i] > remain {
 				break
 			}
+			path = append(path, candidates[i])
+			backtracking(i, remain-candidates[i])
+			path = path[:len(path)-1]
 		}
 	}
 
@@ -39,7 +36,7 @@ func combinationSumReview(candidates []int, target int) [][]int {
 }
 
 // 輔助函式：正規化結果以便比較（每個組合內排序 + 整體排序，順序不影響比較結果）
-func normalizeReview(combos [][]int) [][]int {
+func normalize(combos [][]int) [][]int {
 	result := make([][]int, len(combos))
 	for i, c := range combos {
 		tmp := make([]int, len(c))
@@ -92,10 +89,10 @@ func main() {
 	}
 
 	for i, tc := range testCases {
-		got := combinationSumReview(tc.candidates, tc.target)
+		got := combinationSum(tc.candidates, tc.target)
 
 		status := "PASS"
-		if !reflect.DeepEqual(normalizeReview(got), normalizeReview(tc.expected)) {
+		if !reflect.DeepEqual(normalize(got), normalize(tc.expected)) {
 			status = "FAIL"
 		}
 

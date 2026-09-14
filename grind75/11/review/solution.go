@@ -35,8 +35,9 @@ func isBalanced(root *TreeNode) bool {
 
 	if height(root) == -1 {
 		return false
+	} else {
+		return true
 	}
-	return true
 }
 
 // 輔助函式：從 slice 建立二元樹（level-order，nil 代表空節點）

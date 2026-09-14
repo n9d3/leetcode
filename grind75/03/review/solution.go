@@ -5,26 +5,42 @@ import (
 	"reflect"
 )
 
-func mergeTwoListsReview(list1 *ListNode, list2 *ListNode) *ListNode {
+/**
+ * Definition for singly-linked list.
+ * type ListNode struct {
+ *     Val int
+ *     Next *ListNode
+ * }
+ */
+
+type ListNode struct {
+	Val  int
+	Next *ListNode
+}
+
+// Input: list1 = [1,2,4], list2 = [1,3,4]
+// Output: [1,1,2,3,4,4]
+
+func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {
 	result := &ListNode{}
-	cur := result
+	dummy := result
 
 	for list1 != nil || list2 != nil {
 		if list1 == nil {
-			cur.Next = list2
+			dummy.Next = list2
 			break
 		} else if list2 == nil {
-			cur.Next = list1
+			dummy.Next = list1
 			break
-		} else if list1.Val <= list2.Val {
-			cur.Next = list1
-			cur = cur.Next
+		}
+		if list1.Val < list2.Val {
+			dummy.Next = list1
 			list1 = list1.Next
 		} else {
-			cur.Next = list2
-			cur = cur.Next
+			dummy.Next = list2
 			list2 = list2.Next
 		}
+		dummy = dummy.Next
 	}
 
 	return result.Next
@@ -33,7 +49,7 @@ func mergeTwoListsReview(list1 *ListNode, list2 *ListNode) *ListNode {
 // ------- 以下是輔助測試用的工具函式 -------
 
 // 將 slice 轉成 linked list
-func buildListR(nums []int) *ListNode {
+func buildList(nums []int) *ListNode {
 	dummy := &ListNode{}
 	cur := dummy
 	for _, n := range nums {
@@ -44,7 +60,7 @@ func buildListR(nums []int) *ListNode {
 }
 
 // 將 linked list 轉回 slice，方便比較與印出
-func toSliceR(head *ListNode) []int {
+func toSlice(head *ListNode) []int {
 	res := []int{} // 改成非 nil 的空 slice,而不是 var res []int
 	for head != nil {
 		res = append(res, head.Val)
@@ -55,14 +71,14 @@ func toSliceR(head *ListNode) []int {
 
 // ------- 測資 -------
 
-type testCaseR struct {
+type testCase struct {
 	list1    []int
 	list2    []int
 	expected []int
 }
 
 func main() {
-	testCases := []testCaseR{
+	testCases := []testCase{
 		{
 			list1:    []int{1, 2, 4},
 			list2:    []int{1, 3, 4},
@@ -91,11 +107,11 @@ func main() {
 	}
 
 	for i, tc := range testCases {
-		l1 := buildListR(tc.list1)
-		l2 := buildListR(tc.list2)
+		l1 := buildList(tc.list1)
+		l2 := buildList(tc.list2)
 
-		result := mergeTwoListsReview(l1, l2)
-		got := toSliceR(result)
+		result := mergeTwoLists(l1, l2)
+		got := toSlice(result)
 
 		status := "PASS"
 		if !reflect.DeepEqual(got, tc.expected) {

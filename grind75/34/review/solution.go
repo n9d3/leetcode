@@ -2,36 +2,35 @@ package main
 
 import "fmt"
 
-func canFinishReview(numCourses int, prerequisites [][]int) bool {
-	mp := make(map[int][]int)
-	inDegree := make(map[int]int)
+func canFinish(numCourses int, prerequisites [][]int) bool {
+	mp := make(map[int][]int, numCourses)
+	inDegree := make(map[int]int, numCourses)
 	done := 0
-
-	for x := 0; x < len(prerequisites); x++ {
-		mp[prerequisites[x][1]] = append(mp[prerequisites[x][1]], prerequisites[x][0])
-		inDegree[prerequisites[x][0]]++
+	for i := 0; i < len(prerequisites); i++ {
+		mp[prerequisites[i][1]] = append(mp[prerequisites[i][1]], prerequisites[i][0])
+		inDegree[prerequisites[i][0]]++
 	}
 
 	var queue []int
-	for course := 0; course < numCourses; course++ {
-		if inDegree[course] == 0 {
-			queue = append(queue, course)
+	for i := 0; i < numCourses; i++ {
+		if inDegree[i] == 0 {
+			queue = append(queue, i)
 		}
 	}
+
 	for len(queue) > 0 {
 		course := queue[0]
 		queue = queue[1:]
 		done++
-		for _, c := range mp[course] {
-			inDegree[c]--
-			if inDegree[c] == 0 {
-				queue = append(queue, c)
+		for i := 0; i < len(mp[course]); i++ {
+			inDegree[mp[course][i]]--
+			if inDegree[mp[course][i]] == 0 {
+				queue = append(queue, mp[course][i])
 			}
 		}
 	}
 
-	return numCourses == done
-
+	return done == numCourses
 }
 
 func main() {
@@ -50,7 +49,7 @@ func main() {
 	}
 
 	for i, tc := range testCases {
-		got := canFinishReview(tc.numCourses, tc.prerequisites)
+		got := canFinish(tc.numCourses, tc.prerequisites)
 
 		status := "PASS"
 		if got != tc.expected {
